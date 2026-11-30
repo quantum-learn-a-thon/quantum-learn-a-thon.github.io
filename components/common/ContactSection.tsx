@@ -1,4 +1,4 @@
-import { Mail, Phone, User } from "lucide-react";
+import { Mail, User } from "lucide-react";
 import { POINT_OF_CONTACT } from "@/data/event";
 
 export default function ContactSection() {
@@ -30,11 +30,7 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-5 space-y-2.5 border-t border-slate-100 pt-4 text-sm text-slate-600">
-                <div className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-slate-400" />
-                  <span>{person.phone}</span>
-                </div>
+              <div className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-600">
                 <div className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-slate-400" />
                   <span>{person.email}</span>

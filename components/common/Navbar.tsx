@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { withBasePath } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "Event", href: "#event-details" },
@@ -28,7 +27,7 @@ export default function Navbar() {
           className="flex items-center gap-3 text-slate-900 no-underline"
         >
           <Image
-            src={withBasePath("/images/trc-logo.png")}
+            src="/images/trc-logo.png"
             alt="Tech Research Club (TRC) logo"
             width={40}
             height={40}

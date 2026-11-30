@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { withBasePath } from "@/lib/utils";
 import {
   CLIENTS_AND_COMMUNITIES,
   COMPANY_APPROACH,
@@ -27,7 +26,7 @@ export default function CompanyDetails() {
             <div className="flex items-center gap-3.5">
               <div className="inline-flex items-center rounded bg-[#0f2342] px-3 py-2">
                 <Image
-                  src={withBasePath("/images/intrino/intrino-logo.png")}
+                  src="/images/intrino/intrino-logo.png"
                   alt="Intrino logo"
                   width={96}
                   height={24}
@@ -145,7 +144,7 @@ export default function CompanyDetails() {
               >
                 <div className="relative aspect-16/10 w-full bg-slate-100">
                   <Image
-                    src={withBasePath(visual.src)}
+                    src={visual.src}
                     alt={visual.caption}
                     fill
                     className="object-cover"

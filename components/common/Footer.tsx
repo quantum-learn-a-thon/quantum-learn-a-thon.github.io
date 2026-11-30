@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { COMPANY_OVERVIEW } from "@/data/company";
 import { EVENT_INFO } from "@/data/event";
-import { withBasePath } from "@/lib/utils";
 
 export default function Footer() {
   return (
@@ -11,7 +10,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <Image
-                src={withBasePath("/images/trc-logo.png")}
+                src="/images/trc-logo.png"
                 alt="Tech Research Club (TRC) logo"
                 width={40}
                 height={40}
@@ -31,7 +30,7 @@ export default function Footer() {
 
           <div>
             <Image
-              src={withBasePath("/images/intrino/intrino-logo.png")}
+              src="/images/intrino/intrino-logo.png"
               alt="Intrino logo"
               width={112}
               height={28}
