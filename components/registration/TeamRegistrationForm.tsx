@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { UploadCloud, FileCheck } from "lucide-react";
+import { UploadCloud, FileCheck, X, MessageCircle, CheckCircle2 } from "lucide-react";
 
 type Member = {
   name: string;
@@ -11,6 +11,9 @@ type Member = {
   email: string;
   receipt: File | null;
 };
+
+// Add the official WhatsApp group invite link here.
+const WHATSAPP_INVITE_LINK = "";
 
 const createMember = (): Member => ({
   name: "",
@@ -31,7 +34,8 @@ export default function TeamRegistrationForm() {
   ]);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [message, setMessage] = useState("");
+  
+  const [showWhatsAppPopup, setShowWhatsAppPopup] = useState(false);
 
   const clearError = (field: string) => {
     setErrors((previous) => {
@@ -49,7 +53,8 @@ export default function TeamRegistrationForm() {
     );
 
     setErrors({});
-    setMessage("");
+   
+    setShowWhatsAppPopup(false);
   };
 
   const updateMember = (
@@ -64,6 +69,7 @@ export default function TeamRegistrationForm() {
     );
 
     clearError(`member-${index}-${field}`);
+    setShowWhatsAppPopup(false);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -117,16 +123,25 @@ export default function TeamRegistrationForm() {
     }
 
     setErrors(newErrors);
-    setMessage("");
 
     if (Object.keys(newErrors).length > 0) {
+      setShowWhatsAppPopup(false);
       return;
     }
 
-    setMessage(
-      "All frontend validations passed! Backend submission is not connected yet."
-    );
+    
+
+    setShowWhatsAppPopup(true);
   };
+
+  const hasWhatsAppLink =
+    WHATSAPP_INVITE_LINK.trim().length > 0;
+
+  const qrCodeUrl = hasWhatsAppLink
+    ? `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(
+        WHATSAPP_INVITE_LINK
+      )}`
+    : "";
 
   return (
     <section className="team-form-section">
@@ -209,12 +224,11 @@ export default function TeamRegistrationForm() {
                   id={`phone-${index}`}
                   type="tel"
                   inputMode="numeric"
-                    autoComplete="tel"
+                  autoComplete="tel"
                   placeholder="10-digit phone number"
                   value={member.phone}
                   maxLength={10}
                   className={errors[`member-${index}-phone`] ? "invalid" : ""}
-                  
                   onChange={(e) =>
                     updateMember(index, "phone", e.target.value)
                   }
@@ -314,17 +328,172 @@ export default function TeamRegistrationForm() {
             <span className="field-error">{errors.githubLink}</span>
           )}
         </div>
-
-        {message && (
-          <div className="form-message" role="status">
-            {message}
-          </div>
-        )}
-
-        <button type="submit" className="submit-button">
+<button type="submit" className="submit-button">
           Submit Registration
         </button>
       </form>
+
+      {/* WhatsApp popup */}
+      {showWhatsAppPopup && (
+        <div
+          role="presentation"
+          onClick={() => setShowWhatsAppPopup(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            background: "rgba(10, 15, 25, 0.72)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            backdropFilter: "blur(5px)",
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="whatsapp-title"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: "430px",
+              background: "#ffffff",
+              borderRadius: "20px",
+              padding: "32px 26px",
+              textAlign: "center",
+              boxShadow: "0 25px 80px rgba(0,0,0,0.25)",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setShowWhatsAppPopup(false)}
+              aria-label="Close popup"
+              style={{
+                position: "absolute",
+                top: "14px",
+                right: "14px",
+                border: "none",
+                background: "#f1f5f9",
+                borderRadius: "50%",
+                width: "34px",
+                height: "34px",
+                display: "grid",
+                placeItems: "center",
+                cursor: "pointer",
+              }}
+            >
+              <X size={18} />
+            </button>
+
+            <div
+              style={{
+                width: "62px",
+                height: "62px",
+                borderRadius: "50%",
+                background: "#dcfce7",
+                color: "#16a34a",
+                display: "grid",
+                placeItems: "center",
+                margin: "0 auto 16px",
+              }}
+            >
+              <CheckCircle2 size={32} />
+            </div>
+
+            <h2
+              id="whatsapp-title"
+              style={{
+                fontSize: "23px",
+                fontWeight: 750,
+                color: "#172033",
+                marginBottom: "10px",
+              }}
+            >
+              Receipts uploaded!
+            </h2>
+
+            <p
+              style={{
+                color: "#64748b",
+                fontSize: "14px",
+                lineHeight: 1.6,
+                marginBottom: "22px",
+              }}
+            >
+              All {members.length} team members have provided their payment
+              receipts. Join the official WhatsApp group for event updates.
+            </p>
+
+            {hasWhatsAppLink ? (
+              <>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    padding: "12px",
+                    border: "1px solid #e2e8f0",
+                    borderRadius: "14px",
+                    marginBottom: "20px",
+                  }}
+                >
+                  <img
+                    src={qrCodeUrl}
+                    alt="WhatsApp group QR code"
+                    width="210"
+                    height="210"
+                    style={{ display: "block" }}
+                  />
+                </div>
+
+                <a
+                  href={WHATSAPP_INVITE_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "9px",
+                    width: "100%",
+                    padding: "14px",
+                    background: "#16a34a",
+                    color: "#ffffff",
+                    textDecoration: "none",
+                    borderRadius: "10px",
+                    fontWeight: 650,
+                    fontSize: "14px",
+                  }}
+                >
+                  <MessageCircle size={19} />
+                  Join WhatsApp Group
+                </a>
+              </>
+            ) : (
+              <div
+                style={{
+                  background: "#f8fafc",
+                  border: "1px dashed #cbd5e1",
+                  borderRadius: "12px",
+                  padding: "22px 15px",
+                  color: "#64748b",
+                  fontSize: "13px",
+                  lineHeight: 1.6,
+                }}
+              >
+                <MessageCircle
+                  size={30}
+                  color="#16a34a"
+                  style={{ margin: "0 auto 10px" }}
+                />
+                The official WhatsApp QR code will appear here once the
+                group invite link is configured.
+              </div>
+            )}
+
+          </div>
+        </div>
+      )}
     </section>
   );
 }
