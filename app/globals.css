@@ -333,3 +333,106 @@ body {
   border-color: #dc2626 !important;
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
 }
+
+/* Mobile responsiveness improvements */
+
+.team-form-section,
+.team-form,
+.member-card,
+.form-group {
+  min-width: 0;
+  width: 100%;
+}
+
+.team-size-options {
+  width: 100%;
+}
+
+.size-option {
+  flex: 1;
+  min-height: 46px;
+}
+
+.upload-box {
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.upload-box span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.submit-button {
+  min-height: 50px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 700px) {
+  .registration-page {
+    padding: 36px 20px;
+  }
+
+  .section-heading {
+    margin-bottom: 26px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .member-card {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .member-heading {
+    flex-wrap: wrap;
+  }
+
+  .team-form {
+    gap: 22px;
+  }
+
+  .form-group input:not([type="file"]) {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .upload-box {
+    min-height: 115px;
+    padding: 16px;
+  }
+
+  .submit-button {
+    font-size: 16px;
+    min-height: 52px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .registration-page {
+    padding: 30px 14px;
+  }
+
+  .member-card {
+    padding: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .size-option {
+    padding: 11px 8px;
+    font-size: 13px;
+  }
+}

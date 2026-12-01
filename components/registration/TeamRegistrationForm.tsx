@@ -208,10 +208,13 @@ export default function TeamRegistrationForm() {
                 <input
                   id={`phone-${index}`}
                   type="tel"
+                  inputMode="numeric"
+                    autoComplete="tel"
                   placeholder="10-digit phone number"
                   value={member.phone}
                   maxLength={10}
                   className={errors[`member-${index}-phone`] ? "invalid" : ""}
+                  
                   onChange={(e) =>
                     updateMember(index, "phone", e.target.value)
                   }
