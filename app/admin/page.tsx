@@ -10,15 +10,12 @@ import {
   Download,
   Menu,
   X,
-  ChevronRight,
   Eye,
   Clock3,
   CheckCircle2,
-  AlertCircle,
   FileSpreadsheet,
   LogOut,
   Filter,
-  ArrowUpRight,
 } from "lucide-react";
 
 type Member = {
@@ -37,58 +34,6 @@ type Team = {
   submitted: string;
 };
 
-const initialTeams: Team[] = [
-  {
-    id: "IN-2026-001",
-    name: "Quantum Minds",
-    project: "Quantum Computing Optimizer",
-    status: "Verified",
-    submitted: "01 Dec 2026",
-    members: [
-      { name: "Rahul Sharma", email: "rahul@gmail.com", phone: "9876543210", receipt: "rahul_receipt.pdf" },
-      { name: "Priya Nair", email: "priya@gmail.com", phone: "9876543211", receipt: "priya_receipt.pdf" },
-      { name: "Arjun Kumar", email: "arjun@gmail.com", phone: "9876543212", receipt: "arjun_receipt.pdf" },
-    ],
-  },
-  {
-    id: "IN-2026-002",
-    name: "Qubit Crew",
-    project: "Quantum Cryptography",
-    status: "Pending",
-    submitted: "01 Dec 2026",
-    members: [
-      { name: "Ananya Rao", email: "ananya@gmail.com", phone: "9876543213", receipt: "ananya_receipt.pdf" },
-      { name: "Karan Mehta", email: "karan@gmail.com", phone: "9876543214", receipt: "karan_receipt.pdf" },
-      { name: "Sneha Das", email: "sneha@gmail.com", phone: "9876543215", receipt: "sneha_receipt.pdf" },
-      { name: "Vikram Singh", email: "vikram@gmail.com", phone: "9876543216", receipt: "vikram_receipt.pdf" },
-    ],
-  },
-  {
-    id: "IN-2026-003",
-    name: "Bit Builders",
-    project: "Quantum Machine Learning",
-    status: "Pending",
-    submitted: "30 Nov 2026",
-    members: [
-      { name: "Dev Patel", email: "dev@gmail.com", phone: "9876543217", receipt: "dev_receipt.pdf" },
-      { name: "Isha Verma", email: "isha@gmail.com", phone: "9876543218", receipt: "isha_receipt.pdf" },
-      { name: "Rohan Shah", email: "rohan@gmail.com", phone: "9876543219", receipt: "rohan_receipt.pdf" },
-    ],
-  },
-  {
-    id: "IN-2026-004",
-    name: "Schrodinger Squad",
-    project: "Quantum Simulation",
-    status: "Rejected",
-    submitted: "30 Nov 2026",
-    members: [
-      { name: "Meera Iyer", email: "meera@gmail.com", phone: "9876543220", receipt: "meera_receipt.pdf" },
-      { name: "Aditya Rao", email: "aditya@gmail.com", phone: "9876543221", receipt: "aditya_receipt.pdf" },
-      { name: "Nikhil Jain", email: "nikhil@gmail.com", phone: "9876543222", receipt: "nikhil_receipt.pdf" },
-    ],
-  },
-];
-
 const statusStyles: Record<Team["status"], string> = {
   Verified: "bg-emerald-50 text-emerald-700",
   Pending: "bg-amber-50 text-amber-700",
@@ -96,7 +41,7 @@ const statusStyles: Record<Team["status"], string> = {
 };
 
 export default function AdminDashboard() {
-  const [teams, setTeams] = useState(initialTeams);
+  const [teams, setTeams] = useState<Team[]>([]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<Team | null>(null);
@@ -452,11 +397,6 @@ export default function AdminDashboard() {
               Showing {filteredTeams.length} of {teams.length} teams
             </div>
           </section>
-
-          <p className="flex items-center gap-2 text-xs text-slate-400">
-            <AlertCircle size={14} />
-            Demonstration data only. Changes are not saved to a backend.
-          </p>
         </div>
       </main>
 
@@ -542,9 +482,6 @@ export default function AdminDashboard() {
 
               <div className="rounded-lg border border-slate-200 p-4">
                 <h3 className="text-sm font-semibold">Payment review</h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  Demonstration controls. No real receipt is verified here.
-                </p>
                 <div className="mt-4 grid grid-cols-3 gap-2">
                   <button
                     onClick={() => updateStatus("Verified")}
