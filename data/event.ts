@@ -26,7 +26,7 @@ export interface FAQItem {
 export interface ContactPerson {
   name: string;
   role: string;
-  email: string;
+  phone: string;
 }
 
 export const EVENT_INFO = {
@@ -139,11 +139,11 @@ export const POINT_OF_CONTACT: ContactPerson[] = [
   {
     name: "Hemeshwar",
     role: "Event Coordinator",
-    email: "[Email address to be updated]",
+    phone: "7200059116",
   },
   {
     name: "Dinesh",
     role: "Event Coordinator",
-    email: "[Email address to be updated]",
+    phone: "8608928695",
   },
 ];
