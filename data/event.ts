@@ -2,8 +2,10 @@ export interface Milestone {
   step: string;
   dateTime: string;
   title: string;
-  phase: "Online Preliminaries" | "Offline Finals";
+  phase: "Registration" | "Online Preliminaries" | "Offline Finals";
   description: string;
+  /** Exact moment of the milestone (IST). Drives the live roadmap. */
+  at: string;
 }
 
 export interface PrizeTier {
@@ -17,12 +19,6 @@ export interface ShortlistedTeam {
   collegeName: string;
 }
 
-export interface FAQItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
 export interface ContactPerson {
   name: string;
   role: string;
@@ -31,10 +27,14 @@ export interface ContactPerson {
 
 export const EVENT_INFO = {
   title: "Quantum-Learn-A-Thon",
-  subtitle: "Organized by Tech Research Club (TRC)",
-  sponsorLine: "Organized by Tech Research Club (TRC) · Sponsored by Intrino",
+  subtitle: "School of Computer Science and Engineering, VIT Chennai",
+  organizer: "School of Computer Science and Engineering (SCOPE), VIT Chennai",
+  collaborator: "Tech Researchers Club (TRC), VIT Chennai",
+  sponsor: "Intrino",
+  sponsorLine:
+    "An event by the School of Computer Science and Engineering (SCOPE), VIT Chennai, in collaboration with Tech Researchers Club (TRC), VIT Chennai · Sponsored by Intrino",
   intro:
-    "A two-day college hackathon bringing student builders together to solve practical problems across digital technology, software engineering, and interactive systems.",
+    "A two-day, two-round hackathon, open to college students of any year, where teams turn hard quantum ideas, from qubits and teleportation to post-quantum cryptography, into interactive visual experiences anyone can learn from.",
   officialDescription:
     "Step into the fascinating world of quantum computing and explore its concepts through hands-on experimentation! Team up with others to build interactive quantum simulations, design circuits, and discover what you can create with quantum technology!",
   highlights: [
@@ -44,47 +44,60 @@ export const EVENT_INFO = {
     { label: "Industry Partner", value: "Intrino (www.intrinotech.in)" },
   ],
   objectives: [
-    "Provide students with a structured platform to build working solutions from ideation through evaluation.",
-    "Bridge classroom concepts with practical industry problem-solving across software, 3D, IoT, and intelligent systems.",
-    "Recognise top-performing student teams with cash prizes and an internship opportunity with Intrino.",
+    "Make quantum computing approachable by turning abstract concepts into interactive, visual tutorials and simulations.",
+    "Give student teams a structured path from idea to working prototype across an online preliminary and an offline final.",
+    "Recognise top-performing teams with cash prizes and an internship opportunity with Intrino.",
   ],
 };
 
 export const EVENT_MILESTONES: Milestone[] = [
   {
+    step: "00",
+    dateTime: "11 Dec · 11:59 PM",
+    title: "Registration Closes",
+    phase: "Registration",
+    description: "Last moment to register on Eventshub and submit your team form.",
+    at: "2026-12-11T23:59:00+05:30",
+  },
+  {
     step: "01",
-    dateTime: "14th – 8:00 AM",
+    dateTime: "14 Dec · 8:00 AM",
     title: "Online Event Starts",
     phase: "Online Preliminaries",
     description: "Online preliminary round begins for all registered teams.",
+    at: "2026-12-14T08:00:00+05:30",
   },
   {
     step: "02",
-    dateTime: "14th – 4:00 PM",
+    dateTime: "14 Dec · 4:00 PM",
     title: "Online Preliminary Round Ends",
     phase: "Online Preliminaries",
     description: "Submission window closes for Round 1 evaluations.",
+    at: "2026-12-14T16:00:00+05:30",
   },
   {
     step: "03",
-    dateTime: "14th – Midnight",
+    dateTime: "14 Dec · Midnight",
     title: "Shortlisted Teams Announced",
     phase: "Online Preliminaries",
-    description: "Results announced for teams shortlisted for the offline hackathon.",
+    description: "The top 10 teams shortlisted for the offline finals are announced.",
+    at: "2026-12-15T00:00:00+05:30",
   },
   {
     step: "04",
-    dateTime: "15th – 10:00 AM",
+    dateTime: "15 Dec · 10:00 AM",
     title: "Offline Final Round Starts",
     phase: "Offline Finals",
     description: "Shortlisted teams report to VIT Chennai for the in-person final round.",
+    at: "2026-12-15T10:00:00+05:30",
   },
   {
     step: "05",
-    dateTime: "15th – 2:00 PM",
+    dateTime: "15 Dec · 2:00 PM",
     title: "Final Results Announced",
     phase: "Offline Finals",
     description: "Final evaluation concludes and winners are announced.",
+    at: "2026-12-15T14:00:00+05:30",
   },
 ];
 
@@ -108,33 +121,6 @@ export const PRIZE_TIERS: PrizeTier[] = [
 
 export const SHORTLISTED_TEAMS: ShortlistedTeam[] = [];
 
-export const FAQ_ITEMS: FAQItem[] = [
-  {
-    id: "faq-1",
-    question: "How is the hackathon structured?",
-    answer:
-      "The event runs across two stages: an online preliminary round on the 14th (8:00 AM to 4:00 PM, with Round 2 shortlists announced at midnight) followed by an offline final round at VIT Chennai on the 15th (10:00 AM to 2:00 PM).",
-  },
-  {
-    id: "faq-2",
-    question: "How many members can be in a team?",
-    answer:
-      "Each team can have up to 3–4 members. Details on team registration and submission links are handled in the Registration section.",
-  },
-  {
-    id: "faq-3",
-    question: "When will shortlisted teams for Round 2 be displayed?",
-    answer:
-      "Teams shortlisted for the offline final round will be announced on the 14th at Midnight and listed in the Leaderboard section on this page.",
-  },
-  {
-    id: "faq-4",
-    question: "Where is the offline round held, and where will official rules be shared?",
-    answer:
-      "The offline final round on the 15th will be held at VIT Chennai. [Official event rules and campus reporting instructions will be updated here once confirmed by the organisers.]",
-  },
-];
-
 export const POINT_OF_CONTACT: ContactPerson[] = [
   {
     name: "Hemeshwar",
@@ -142,7 +128,7 @@ export const POINT_OF_CONTACT: ContactPerson[] = [
     phone: "7200059116",
   },
   {
-    name: "Dinesh",
+    name: "Dhinesh",
     role: "Event Coordinator",
     phone: "8608928695",
   },

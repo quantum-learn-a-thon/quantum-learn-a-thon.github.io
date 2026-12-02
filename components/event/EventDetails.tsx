@@ -1,102 +1,95 @@
-import { Calendar, Building2, Users, Layers } from "lucide-react";
+import { CalendarDays, Layers, MapPin, Trophy, Users } from "lucide-react";
 import { EVENT_INFO } from "@/data/event";
+import { TRACKS } from "@/data/tracks";
+import Reveal from "@/components/motion/Reveal";
+import Counter from "@/components/motion/Counter";
+import SectionHeading from "@/components/common/SectionHeading";
 
-const HIGHLIGHT_ICONS = [Layers, Calendar, Users, Building2];
+// Single source for the event's key facts (the hero no longer repeats them).
+const STATS = [
+  { value: "14–15 Dec", label: "2026 · event dates", icon: CalendarDays, count: false },
+  { value: "VIT Chennai", label: "Offline finals venue", icon: MapPin, count: false },
+  { value: String(TRACKS.length), label: "Problem tracks", icon: Layers, count: true },
+  { value: "2", label: "Rounds: online + offline", icon: Trophy, count: true },
+  { value: "3–4", label: "Members per team", icon: Users, count: true },
+];
+
+const STAGES = [
+  {
+    tag: "Round 1 · 14th",
+    title: "Online preliminaries",
+    body: "Every registered team builds from wherever they are. Submissions close at 4:00 PM and the shortlist goes live at midnight.",
+  },
+  {
+    tag: "Round 2 · 15th",
+    title: "Offline finals at VIT Chennai",
+    body: "The top 10 teams come on campus to refine, demo and defend their build in front of the judges. Winners are announced the same afternoon.",
+  },
+];
 
 export default function EventDetails() {
   return (
-    <>
-      <section
-        id="top"
-        className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#1d4ed8]">
-            {EVENT_INFO.sponsorLine}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#0f2342] sm:text-4xl">
-            {EVENT_INFO.title}
-          </h1>
-          <p className="mt-1 text-lg font-medium text-slate-700">
-            {EVENT_INFO.subtitle}
-          </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600">
-            {EVENT_INFO.intro}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#register"
-              className="inline-flex items-center rounded-md bg-[#0f2342] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1a3660]"
-            >
-              Register Your Team
-            </a>
-            <a
-              href="#schedule"
-              className="inline-flex items-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              View Event Schedule
-            </a>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {EVENT_INFO.highlights.map((item, idx) => {
-              const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
-              return (
-                <div
-                  key={item.label}
-                  className="rounded-md border border-slate-200 bg-white p-4"
-                >
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    <Icon className="h-4 w-4 text-[#1d4ed8]" />
-                    <span>{item.label}</span>
-                  </div>
-                  <p className="mt-2 text-sm font-medium text-slate-900">
-                    {item.value}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+    <section id="about" className="relative scroll-mt-20 py-24 sm:py-32">
+      <div className="container-x">
+        {/* stats strip */}
+        <div className="flex flex-wrap gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 ">
+          {STATS.map(({ value, label, icon: Icon, count }, i) => {
+            const cls = "font-display mt-4 block text-3xl font-semibold whitespace-nowrap text-white xl:text-4xl";
+            return (
+              <Reveal
+                key={label}
+                delay={i * 80}
+                className="grow basis-[calc(50%-1px)] bg-[#070914] p-6 sm:basis-[calc(33.333%-1px)] sm:p-7 lg:basis-0 xl:p-8"
+              >
+                <Icon className="h-5 w-5 text-cyan-300" />
+                {count ? <Counter value={value} className={cls} /> : <span className={cls}>{value}</span>}
+                <p className="mt-1 text-sm text-slate-400">{label}</p>
+              </Reveal>
+            );
+          })}
         </div>
-      </section>
 
-      <section id="event-details" className="bg-white py-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="text-2xl font-bold text-[#0f2342]">Event Details</h2>
+        <div className="mt-24 flex flex-col gap-14 lg:flex-row">
+          <div className="min-w-0 lg:flex-1">
+            <SectionHeading
+              eyebrow="About the event"
+              title={
+                <>
+                  Learn quantum by <span className="text-gradient">building it.</span>
+                </>
+              }
+              description={EVENT_INFO.officialDescription}
+            />
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-5">
-            <div className="space-y-4 lg:col-span-3">
-              <h3 className="text-base font-semibold text-slate-900">
-                Event Overview
-              </h3>
-              <p className="text-base leading-relaxed text-slate-700">
-                {EVENT_INFO.officialDescription}
-              </p>
-              <p className="text-sm leading-relaxed text-slate-600">
-                Participants begin with the online preliminary round on the 14th.
-                Shortlisted teams advance to the offline final round at VIT Chennai
-                on the 15th, where solutions are reviewed and final winners are
-                selected.
-              </p>
-            </div>
-
-            <div className="rounded-md border border-slate-200 bg-slate-50 p-6 lg:col-span-2">
-              <h3 className="text-base font-semibold text-[#0f2342]">
-                Key Objectives
-              </h3>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
-                {EVENT_INFO.objectives.map((objective) => (
-                  <li key={objective} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
-                    <span>{objective}</span>
+            <Reveal delay={200} className="mt-10">
+              <h3 className="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Why we&apos;re doing this</h3>
+              <ul className="mt-4 space-y-4">
+                {EVENT_INFO.objectives.map((o, i) => (
+                  <li key={o} className="flex gap-4 text-slate-300">
+                    <span className="font-mono text-sm text-violet-300">0{i + 1}</span>
+                    <span className="leading-relaxed">{o}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
+          </div>
+
+          <div className="min-w-0 space-y-5 lg:flex-1 lg:pt-16">
+            {STAGES.map((s, i) => (
+              <Reveal key={s.title} variant="right" delay={i * 150}>
+                <div className="spotlight group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+                  <span className="font-mono text-xs tracking-widest text-cyan-300 uppercase">{s.tag}</span>
+                  <h3 className="font-display mt-3 text-2xl font-semibold text-white">{s.title}</h3>
+                  <p className="mt-3 leading-relaxed text-slate-400">{s.body}</p>
+                  <span className="font-display pointer-events-none absolute -right-2 -bottom-8 text-[120px] leading-none font-bold text-white/[0.04] transition-colors group-hover:text-white/[0.07]">
+                    {i + 1}
+                  </span>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

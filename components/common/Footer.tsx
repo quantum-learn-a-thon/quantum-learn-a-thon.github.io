@@ -1,97 +1,61 @@
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { COMPANY_OVERVIEW } from "@/data/company";
 import { EVENT_INFO } from "@/data/event";
 
+const LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Tracks", href: "#tracks" },
+  { label: "Roadmap", href: "#schedule" },
+  { label: "Prizes", href: "#prizes" },
+  { label: "Register", href: "#register" },
+  { label: "FAQ", href: "#faqs" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#0f2342] text-slate-200">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-3">
+    <footer className="relative overflow-hidden border-t border-white/10">
+      <div className="container-x pt-16 pb-10">
+        <div className="flex flex-col gap-10 md:flex-row md:*:flex-1">
           <div>
-            <div className="flex items-center gap-3">
-              <Image
-                src="/images/trc-logo.png"
-                alt="Tech Research Club (TRC) logo"
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-md object-cover"
-              />
-              <div>
-                <h2 className="text-base font-semibold text-white">
-                  {EVENT_INFO.title}
-                </h2>
-                <p className="text-xs text-slate-300">{EVENT_INFO.subtitle}</p>
-              </div>
-            </div>
-            <p className="mt-3 text-sm text-slate-300">
-              {EVENT_INFO.sponsorLine}
-            </p>
+            <p className="font-display text-lg font-semibold text-white">{EVENT_INFO.title}</p>
+            <p className="mt-1 text-xs text-slate-400">by {EVENT_INFO.organizer}</p>
+            <p className="text-xs text-slate-400">with {EVENT_INFO.collaborator}</p>
+            <p className="mt-4 text-sm text-slate-400">14 Dec 2026 online · 15 Dec 2026 offline at VIT Chennai</p>
           </div>
 
           <div>
-            <Image
-              src="/images/intrino/intrino-logo.png"
-              alt="Intrino logo"
-              width={112}
-              height={28}
-              className="h-6 w-auto"
-            />
-            <h2 className="mt-2.5 text-base font-semibold text-white">
-              About {COMPANY_OVERVIEW.name}
-            </h2>
-            <p className="mt-2 text-sm text-slate-300">
-              {COMPANY_OVERVIEW.pillars.join(" · ")}
-            </p>
-            <p className="mt-1 text-sm text-slate-300">
+            <Image src={asset("/images/intrino/intrino-logo.png")} alt="Intrino logo" width={112} height={28} className="h-6 w-auto" />
+            <p className="mt-3 text-sm text-slate-400">{COMPANY_OVERVIEW.pillars.join(" · ")}</p>
+            <p className="mt-1 text-sm text-slate-400">
               {COMPANY_OVERVIEW.locations} ·{" "}
-              <a
-                href={COMPANY_OVERVIEW.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-white"
-              >
+              <a href={COMPANY_OVERVIEW.website} target="_blank" rel="noopener noreferrer" className="text-cyan-200 hover:text-white">
                 {COMPANY_OVERVIEW.websiteLabel}
               </a>
             </p>
           </div>
 
-          <div>
-            <h2 className="text-base font-semibold text-white">Quick Links</h2>
-            <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
-              <li>
-                <a href="#event-details" className="hover:text-white">
-                  Event Details
-                </a>
-              </li>
-              <li>
-                <a href="#schedule" className="hover:text-white">
-                  Event Schedule
-                </a>
-              </li>
-              <li>
-                <a href="#register" className="hover:text-white">
-                  Registration
-                </a>
-              </li>
-              <li>
-                <a href="#about-intrino" className="hover:text-white">
-                  About Intrino
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-white">
-                  Point of Contact
-                </a>
-              </li>
+          <nav aria-label="Footer">
+            <p className="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Jump to</p>
+            <ul className="mt-3 flex flex-wrap gap-y-2 text-sm *:basis-1/2">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-slate-400 hover:text-white">{l.label}</a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="mt-8 border-t border-slate-700 pt-6 text-xs text-slate-400 sm:flex sm:items-center sm:justify-between">
-          <p>{EVENT_INFO.title} · Sponsored by Intrino</p>
-          <p className="mt-2 sm:mt-0">{COMPANY_OVERVIEW.closingNote}</p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:justify-between">
+          <p>{EVENT_INFO.sponsorLine}</p>
+          <p>{COMPANY_OVERVIEW.closingNote}</p>
         </div>
       </div>
+      <p aria-hidden="true" className="font-display pointer-events-none -mb-6 text-center text-[16vw] leading-none font-bold tracking-tighter text-white/[0.03] select-none">
+        QUANTUM
+      </p>
     </footer>
   );
 }

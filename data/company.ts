@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export interface CompanyService {
   number: string;
   title: string;
@@ -12,6 +14,8 @@ export interface TechEcosystemItem {
 export interface FocusArea {
   title: string;
   description: string;
+  /** COMPANY_SERVICES numbers that belong to this area (each service appears once). */
+  services: string[];
 }
 
 export interface CompanyVisual {
@@ -56,16 +60,19 @@ export const FOCUS_AREAS: FocusArea[] = [
     title: "Digital Twin & Smart Environments",
     description:
       "Interactive digital replicas of assets, facilities and campuses, bringing together 3D models, connected sensor data, dashboards, remote monitoring and data-driven insight.",
+    services: ["01", "05", "06", "07"],
   },
   {
     title: "Immersive AR / VR / XR",
     description:
       "Virtual training and simulation, SOP and safety learning, equipment familiarisation, walkthroughs, virtual demonstrations and educational simulations that go beyond the screen.",
+    services: ["02", "03", "04", "08"],
   },
   {
     title: "Industrial & Engineering Solutions",
     description:
-      "Visualise > Simulate > Train > Monitor > Analyse > Improve: understand an environment digitally before changing it in the physical world.",
+      "Visualise → Simulate → Train → Monitor → Analyse → Improve: understand an environment digitally before changing it in the physical world.",
+    services: ["09", "10"],
   },
 ];
 
@@ -171,6 +178,9 @@ export const TRAINING_STEPS = [
   { step: "5", title: "Improve", detail: "Spot gaps and repeat until competency is reached." },
 ];
 
+export const SMART_LABS_INTRO =
+  "We help institutions plan, equip and run technology-enabled laboratories, from first consultation to long-term support.";
+
 export const SMART_LAB_STEPS = [
   { step: "1", title: "Consultation", detail: "Goals, needs and objectives" },
   { step: "2", title: "Location & Space", detail: "Safety norms, future expansion" },
@@ -246,43 +256,84 @@ export const COMPANY_APPROACH = [
 
 export const COMPANY_VISUALS: CompanyVisual[] = [
   {
-    src: "/images/intrino/warehouse-vr.jpg",
+    src: asset("/images/intrino/warehouse-vr.jpg"),
     caption: "Warehouse safety & SOP training in VR",
     category: "Experiences We Have Built",
   },
   {
-    src: "/images/intrino/construction-sim.jpg",
+    src: asset("/images/intrino/construction-sim.jpg"),
     caption: "Construction-site simulation",
     category: "Experiences We Have Built",
   },
   {
-    src: "/images/intrino/virtual-classroom.jpg",
+    src: asset("/images/intrino/virtual-classroom.jpg"),
     caption: "Virtual smart classroom",
     category: "Experiences We Have Built",
   },
   {
-    src: "/images/intrino/experiential-training.jpg",
+    src: asset("/images/intrino/experiential-training.jpg"),
     caption: "Experiential training environment",
     category: "Training & MetaLearning",
   },
   {
-    src: "/images/intrino/safety-simulation.jpg",
+    src: asset("/images/intrino/safety-simulation.jpg"),
     caption: "Hands-on safety simulation",
     category: "Training & MetaLearning",
   },
   {
-    src: "/images/intrino/gitex-2024.jpg",
+    src: asset("/images/intrino/gitex-2024.jpg"),
     caption: "GITEX Global 2024, Dubai – StartupTN",
     category: "On The Ground",
   },
   {
-    src: "/images/intrino/industry-expo.jpg",
+    src: asset("/images/intrino/industry-expo.jpg"),
     caption: "Industry expo demonstrations",
     category: "On The Ground",
   },
   {
-    src: "/images/intrino/faculty-workshop.jpg",
+    src: asset("/images/intrino/faculty-workshop.jpg"),
     caption: "AR/VR workshop for faculty",
     category: "On The Ground",
   },
+  {
+    src: asset("/images/intrino/workshop-inauguration.jpg"),
+    caption: "Workshop inauguration",
+    category: "On The Ground",
+  },
+  {
+    src: asset("/images/intrino/hands-on-session.jpg"),
+    caption: "Hands-on VR session",
+    category: "On The Ground",
+  },
+  {
+    src: asset("/images/intrino/yaskawa-visit.jpg"),
+    caption: "Yaskawa India visit",
+    category: "Industry Connect",
+  },
+  {
+    src: asset("/images/intrino/dpiit-connect.jpg"),
+    caption: "DPIIT Connect with StartupTN",
+    category: "Recognition",
+  },
+  {
+    src: asset("/images/intrino/press-coverage.jpg"),
+    caption: "Press coverage",
+    category: "Recognition",
+  },
 ];
+
+export const CLIENT_LOGOS = [
+  { name: "Sony Music", src: asset("/images/intrino/clients/sony-music.jpg") },
+  { name: "Murugappa", src: asset("/images/intrino/clients/murugappa.jpg") },
+  { name: "BMW", src: asset("/images/intrino/clients/bmw.jpg") },
+  { name: "Doosan", src: asset("/images/intrino/clients/doosan.jpg") },
+  { name: "Titan Company", src: asset("/images/intrino/clients/titan.jpg") },
+  { name: "Rane", src: asset("/images/intrino/clients/rane.jpg") },
+  { name: "CAT", src: asset("/images/intrino/clients/cat.jpg") },
+  { name: "Uno Minda", src: asset("/images/intrino/clients/uno-minda.jpg") },
+];
+
+export const COMPANY_CTA = {
+  title: "Let’s build the digital future together.",
+  traits: ["Customised", "Cross-domain", "Experiential", "Scalable", "End-to-end support, from consultation to training"],
+};
