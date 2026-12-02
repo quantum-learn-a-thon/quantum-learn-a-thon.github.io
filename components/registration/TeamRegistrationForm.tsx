@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { UploadCloud, FileCheck, X, MessageCircle, CheckCircle2 } from "lucide-react";
 
@@ -22,8 +22,55 @@ const createMember = (): Member => ({
   receipt: null,
 });
 
+const validateTeamName = (value: string) =>
+  value.trim() ? "" : "This field is required.";
+
+const validateMemberField = (
+  field: keyof Member,
+  value: string | File | null
+): string => {
+  switch (field) {
+    case "name":
+      return typeof value === "string" && value.trim()
+        ? ""
+        : "This field is required.";
+    case "phone":
+      return typeof value === "string" && /^[0-9]{10}$/.test(value)
+        ? ""
+        : "Enter a valid 10-digit phone number.";
+    case "email":
+      return typeof value === "string" &&
+        /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(value)
+        ? ""
+        : "Enter a valid Gmail address.";
+    case "receipt": {
+      if (!(value instanceof File)) return "Payment receipt is required.";
+      const allowedTypes = ["image/png", "image/jpeg", "application/pdf"];
+      const allowedExtensions = /\.(png|jpe?g|pdf)$/i;
+      return allowedTypes.includes(value.type) || allowedExtensions.test(value.name)
+        ? ""
+        : "Upload a PNG, JPG or PDF receipt.";
+    }
+    default:
+      return "";
+  }
+};
+
+const validateGithubLink = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.hostname === "github.com" &&
+      url.pathname.split("/").filter(Boolean).length >= 2
+      ? ""
+      : "Enter a valid GitHub project link.";
+  } catch {
+    return "Enter a valid GitHub project link.";
+  }
+};
+
 export default function TeamRegistrationForm() {
   const [teamName, setTeamName] = useState("");
+  const [universityName, setUniversityName] = useState("");
   const [teamSize, setTeamSize] = useState<3 | 4>(3);
   const [githubLink, setGithubLink] = useState("");
 
@@ -34,13 +81,15 @@ export default function TeamRegistrationForm() {
   ]);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const formRef = useRef<HTMLFormElement>(null);
   
   const [showWhatsAppPopup, setShowWhatsAppPopup] = useState(false);
 
-  const clearError = (field: string) => {
+  const setFieldError = (field: string, message: string) => {
     setErrors((previous) => {
       const updated = { ...previous };
-      delete updated[field];
+      if (message) updated[field] = message;
+      else delete updated[field];
       return updated;
     });
   };
@@ -68,7 +117,10 @@ export default function TeamRegistrationForm() {
       )
     );
 
-    clearError(`member-${index}-${field}`);
+    const errorKey = `member-${index}-${field}`;
+    if (field === "receipt" || errors[errorKey]) {
+      setFieldError(errorKey, validateMemberField(field, value));
+    }
     setShowWhatsAppPopup(false);
   };
 
@@ -77,55 +129,32 @@ export default function TeamRegistrationForm() {
 
     const newErrors: Record<string, string> = {};
 
-    if (!teamName.trim()) {
-      newErrors.teamName = "This field is required.";
-    }
+    const teamNameError = validateTeamName(teamName);
+    if (teamNameError) newErrors.teamName = teamNameError;
 
     members.forEach((member, index) => {
-      if (!member.name.trim()) {
-        newErrors[`member-${index}-name`] = "This field is required.";
-      }
-
-      if (!/^[0-9]{10}$/.test(member.phone)) {
-        newErrors[`member-${index}-phone`] =
-          "Enter a valid 10-digit phone number.";
-      }
-
-      if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(member.email)) {
-        newErrors[`member-${index}-email`] =
-          "Enter a valid Gmail address.";
-      }
-
-      if (!member.receipt) {
-        newErrors[`member-${index}-receipt`] =
-          "Payment receipt is required.";
-      } else if (
-        !["image/png", "image/jpeg", "application/pdf"].includes(
-          member.receipt.type
-        )
-      ) {
-        newErrors[`member-${index}-receipt`] =
-          "Upload a PNG, JPG or PDF receipt.";
-      }
+      (["name", "phone", "email", "receipt"] as const).forEach((field) => {
+        const message = validateMemberField(field, member[field]);
+        if (message) newErrors[`member-${index}-${field}`] = message;
+      });
     });
 
-    try {
-      const url = new URL(githubLink);
-
-      if (
-        url.hostname !== "github.com" ||
-        url.pathname.split("/").filter(Boolean).length < 2
-      ) {
-        throw new Error();
-      }
-    } catch {
-      newErrors.githubLink = "Enter a valid GitHub project link.";
-    }
+    const githubError = validateGithubLink(githubLink);
+    if (githubError) newErrors.githubLink = githubError;
 
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length > 0) {
       setShowWhatsAppPopup(false);
+      requestAnimationFrame(() => {
+        const firstInvalidField = formRef.current?.querySelector<HTMLElement>(
+          ".invalid, .upload-invalid"
+        );
+        firstInvalidField?.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (firstInvalidField instanceof HTMLInputElement) {
+          firstInvalidField.focus({ preventScroll: true });
+        }
+      });
       return;
     }
 
@@ -149,7 +178,7 @@ export default function TeamRegistrationForm() {
         <h2>Team Registration</h2>
       </div>
 
-      <form className="team-form" onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} className="team-form" onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="teamName">Team Name</label>
           <input
@@ -159,14 +188,29 @@ export default function TeamRegistrationForm() {
             value={teamName}
             className={errors.teamName ? "invalid" : ""}
             onChange={(e) => {
-              setTeamName(e.target.value);
-              clearError("teamName");
+              const value = e.target.value;
+              setTeamName(value);
+              if (errors.teamName) {
+                setFieldError("teamName", validateTeamName(value));
+              }
             }}
+            onBlur={() => setFieldError("teamName", validateTeamName(teamName))}
           />
           {errors.teamName && (
             <span className="field-error">{errors.teamName}</span>
           )}
         </div>
+        <div className="form-group">
+          <label htmlFor="universityName">University Name</label>
+          <input
+            id="universityName"
+            type="text"
+            placeholder="Enter your university name"
+            value={universityName}
+            onChange={(e) => setUniversityName(e.target.value)}
+          />
+        </div>
+
 
         <div className="form-group">
           <label>Number of Team Members</label>
@@ -209,6 +253,12 @@ export default function TeamRegistrationForm() {
                 onChange={(e) =>
                   updateMember(index, "name", e.target.value)
                 }
+                onBlur={() =>
+                  setFieldError(
+                    `member-${index}-name`,
+                    validateMemberField("name", member.name)
+                  )
+                }
               />
               {errors[`member-${index}-name`] && (
                 <span className="field-error">
@@ -232,6 +282,12 @@ export default function TeamRegistrationForm() {
                   onChange={(e) =>
                     updateMember(index, "phone", e.target.value)
                   }
+                  onBlur={() =>
+                    setFieldError(
+                      `member-${index}-phone`,
+                      validateMemberField("phone", member.phone)
+                    )
+                  }
                 />
                 {errors[`member-${index}-phone`] && (
                   <span className="field-error">
@@ -250,6 +306,12 @@ export default function TeamRegistrationForm() {
                   className={errors[`member-${index}-email`] ? "invalid" : ""}
                   onChange={(e) =>
                     updateMember(index, "email", e.target.value)
+                  }
+                  onBlur={() =>
+                    setFieldError(
+                      `member-${index}-email`,
+                      validateMemberField("email", member.email)
+                    )
                   }
                 />
                 {errors[`member-${index}-email`] && (
@@ -302,6 +364,38 @@ export default function TeamRegistrationForm() {
                 }
               />
 
+              {member.receipt && (
+                <button
+                  type="button"
+                  className="remove-upload-button"
+                  onClick={() => {
+                    const fileInput = document.getElementById(
+                      `receipt-${index}`
+                    ) as HTMLInputElement | null;
+                    if (fileInput) fileInput.value = "";
+                    updateMember(index, "receipt", null);
+                  }}
+                  aria-label={`Remove receipt for member ${index + 1}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    marginTop: "8px",
+                    padding: "7px 11px",
+                    border: "1px solid #fecaca",
+                    borderRadius: "8px",
+                    background: "#fff7f7",
+                    color: "#b91c1c",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <X size={15} />
+                  Remove receipt
+                </button>
+              )}
+
               {errors[`member-${index}-receipt`] && (
                 <span className="field-error">
                   {errors[`member-${index}-receipt`]}
@@ -320,10 +414,20 @@ export default function TeamRegistrationForm() {
             value={githubLink}
             className={errors.githubLink ? "invalid" : ""}
             onChange={(e) => {
-              setGithubLink(e.target.value);
-              clearError("githubLink");
+              const value = e.target.value;
+              setGithubLink(value);
+              if (errors.githubLink) {
+                setFieldError("githubLink", validateGithubLink(value));
+              }
             }}
+            onBlur={() =>
+              setFieldError("githubLink", validateGithubLink(githubLink))
+            }
           />
+          <small className="field-description">
+            Paste the GitHub repository your team will use for this Hackathon.
+            It must be publicly accessible.
+          </small>
           {errors.githubLink && (
             <span className="field-error">{errors.githubLink}</span>
           )}
