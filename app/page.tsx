@@ -9,6 +9,8 @@ import FAQ from "@/components/event/FAQ";
 import CompanyDetails from "@/components/company/CompanyDetails";
 import CompanyServices from "@/components/company/CompanyServices";
 import TechnologySection from "@/components/company/TechnologySection";
+import BeforeRegistration from "@/components/registration/BeforeRegistration";
+import TeamRegistrationForm from "@/components/registration/TeamRegistrationForm";
 
 export default function HomePage() {
   return (
@@ -25,21 +27,15 @@ export default function HomePage() {
         {/* 4. Prize Pool */}
         <PrizePool />
 
-        {/* 5. Registration Section Placeholder — replace with teammate's Registration component */}
+        {/* 5. Registration (from Aryan's branch) */}
         <section
           id="register"
-          className="border-t border-slate-200 bg-slate-50 py-14"
+          className="scroll-mt-20 border-t border-slate-200 bg-slate-50"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="rounded-md border border-dashed border-slate-300 bg-white p-8 text-center">
-              <h2 className="text-2xl font-bold text-[#0f2342]">
-                Team Registration
-              </h2>
-              <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
-                Team registration link, instructions, and the registration form
-                will appear here once integrated.
-              </p>
-            </div>
+          <div className="registration-page">
+            <BeforeRegistration />
+            <div className="section-divider" />
+            <TeamRegistrationForm />
           </div>
         </section>
 
