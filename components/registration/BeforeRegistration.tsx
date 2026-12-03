@@ -1,5 +1,6 @@
 
 import { ExternalLink, ReceiptText, Users } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 export default function BeforeRegistration() {
   return (
@@ -31,6 +32,17 @@ export default function BeforeRegistration() {
             >
               Open Eventshub <ExternalLink size={15} />
             </a>
+            <figure className="eventhub-ref">
+              <figcaption>Look for this event card on the portal:</figcaption>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset("/images/event/eventshub-card.png")}
+                alt="Quantum Learn A Thon event card on VIT Eventshub: VITian/Non-VITian, 2026-12-14, Any Lab @AB3 Block, ₹100"
+                width={413}
+                height={279}
+                loading="lazy"
+              />
+            </figure>
           </div>
         </div>
 

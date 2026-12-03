@@ -1,5 +1,5 @@
-import { Phone } from "lucide-react";
-import { POINT_OF_CONTACT } from "@/data/event";
+import { GraduationCap, Phone } from "lucide-react";
+import { FACULTY_COORDINATORS, POINT_OF_CONTACT } from "@/data/event";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeading from "@/components/common/SectionHeading";
 
@@ -34,6 +34,39 @@ export default function ContactSection() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </div>
+
+        <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.02] p-8 sm:p-10">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
+            <div className="lg:w-1/3">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">Faculty coordinators</p>
+              <h3 className="font-display mt-3 text-2xl font-semibold text-white">
+                SCOPE, VIT Chennai
+              </h3>
+              <p className="mt-2 text-sm text-slate-400">
+                School of Computer Science and Engineering
+              </p>
+            </div>
+            <ul className="flex flex-1 flex-col gap-4 md:flex-row md:*:flex-1">
+              {FACULTY_COORDINATORS.map((f, i) => (
+                <Reveal
+                  key={f.name}
+                  as="li"
+                  delay={i * 100}
+                  variant="scale"
+                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#05060f]/70 p-5"
+                >
+                    <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-200">
+                      <GraduationCap className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-base font-semibold text-white">{f.name}</span>
+                      <span className="block text-sm text-slate-400">{f.school}, VIT Chennai</span>
+                    </span>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

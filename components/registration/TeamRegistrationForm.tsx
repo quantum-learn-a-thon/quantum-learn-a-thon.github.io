@@ -2,8 +2,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { FormEvent } from "react";
 import { UploadCloud, FileCheck, X, MessageCircle, CheckCircle2 } from "lucide-react";
+import { asset } from "@/lib/asset";
+import { prepareReceipt, submitRegistration } from "@/lib/registration";
 
 type Member = {
   name: string;
@@ -13,7 +16,7 @@ type Member = {
 };
 
 // Add the official WhatsApp group invite link here.
-const WHATSAPP_INVITE_LINK = "";
+const WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/JA2V1ka7ZCVGAZD2h4Z8wT";
 
 const createMember = (): Member => ({
   name: "",
@@ -24,6 +27,9 @@ const createMember = (): Member => ({
 
 const validateTeamName = (value: string) =>
   value.trim() ? "" : "This field is required.";
+
+const validateCollege = (value: string) =>
+  value.trim() ? "" : "College name is required.";
 
 const validateMemberField = (
   field: keyof Member,
@@ -40,9 +46,9 @@ const validateMemberField = (
         : "Enter a valid 10-digit phone number.";
     case "email":
       return typeof value === "string" &&
-        /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(value)
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())
         ? ""
-        : "Enter a valid Gmail address.";
+        : "Enter a valid email address.";
     case "receipt": {
       if (!(value instanceof File)) return "Payment receipt is required.";
       const allowedTypes = ["image/png", "image/jpeg", "application/pdf"];
@@ -84,6 +90,10 @@ export default function TeamRegistrationForm() {
   const formRef = useRef<HTMLFormElement>(null);
   
   const [showWhatsAppPopup, setShowWhatsAppPopup] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [registered, setRegistered] = useState<{ teamName: string; count: number } | null>(null);
+  const [honeypot, setHoneypot] = useState("");
 
   const setFieldError = (field: string, message: string) => {
     setErrors((previous) => {
@@ -124,13 +134,28 @@ export default function TeamRegistrationForm() {
     setShowWhatsAppPopup(false);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const resetForm = () => {
+    setTeamName("");
+    setUniversityName("");
+    setTeamSize(3);
+    setGithubLink("");
+    setMembers([createMember(), createMember(), createMember()]);
+    setErrors({});
+    formRef.current?.reset();
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
+    setSubmitError("");
 
     const newErrors: Record<string, string> = {};
 
     const teamNameError = validateTeamName(teamName);
     if (teamNameError) newErrors.teamName = teamNameError;
+
+    const collegeError = validateCollege(universityName);
+    if (collegeError) newErrors.universityName = collegeError;
 
     members.forEach((member, index) => {
       (["name", "phone", "email", "receipt"] as const).forEach((field) => {
@@ -158,19 +183,46 @@ export default function TeamRegistrationForm() {
       return;
     }
 
-    
-
-    setShowWhatsAppPopup(true);
+    setSubmitting(true);
+    try {
+      const preparedMembers = await Promise.all(
+        members.map(async (m) => ({
+          name: m.name.trim(),
+          phone: m.phone.trim(),
+          email: m.email.trim(),
+          receipt: await prepareReceipt(m.receipt as File),
+        }))
+      );
+      const result = await submitRegistration({
+        teamName: teamName.trim(),
+        college: universityName.trim(),
+        github: githubLink.trim(),
+        website: honeypot,
+        members: preparedMembers,
+      });
+      if (!result.ok) {
+        setSubmitError(result.error);
+        return;
+      }
+      setRegistered({ teamName: teamName.trim(), count: members.length });
+      resetForm();
+      setShowWhatsAppPopup(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error && /larger than|could not/.test(err.message)
+          ? err.message
+          : "Could not reach the registration server. Check your connection and try again. If it keeps failing, contact a coordinator."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const hasWhatsAppLink =
     WHATSAPP_INVITE_LINK.trim().length > 0;
 
-  const qrCodeUrl = hasWhatsAppLink
-    ? `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(
-        WHATSAPP_INVITE_LINK
-      )}`
-    : "";
+  // Official group QR (static file, no third-party QR service).
+  const qrCodeUrl = asset("/images/event/whatsapp-qr.png");
 
   return (
     <section className="team-form-section">
@@ -201,15 +253,38 @@ export default function TeamRegistrationForm() {
           )}
         </div>
         <div className="form-group">
-          <label htmlFor="universityName">University Name</label>
+          <label htmlFor="universityName">College Name</label>
           <input
             id="universityName"
             type="text"
-            placeholder="Enter your university name"
+            placeholder="Enter your college name"
             value={universityName}
-            onChange={(e) => setUniversityName(e.target.value)}
+            className={errors.universityName ? "invalid" : ""}
+            onChange={(e) => {
+              const value = e.target.value;
+              setUniversityName(value);
+              if (errors.universityName) {
+                setFieldError("universityName", validateCollege(value));
+              }
+            }}
+            onBlur={() => setFieldError("universityName", validateCollege(universityName))}
           />
+          {errors.universityName && (
+            <span className="field-error">{errors.universityName}</span>
+          )}
         </div>
+
+        {/* Honeypot for bots: hidden from people and screen readers. */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+        />
 
 
         <div className="form-group">
@@ -297,11 +372,11 @@ export default function TeamRegistrationForm() {
               </div>
 
               <div className="form-group">
-                <label htmlFor={`email-${index}`}>Gmail Address</label>
+                <label htmlFor={`email-${index}`}>Email Address</label>
                 <input
                   id={`email-${index}`}
                   type="email"
-                  placeholder="example@gmail.com"
+                  placeholder="name@gmail.com or college email"
                   value={member.email}
                   className={errors[`member-${index}-email`] ? "invalid" : ""}
                   onChange={(e) =>
@@ -432,13 +507,19 @@ export default function TeamRegistrationForm() {
             <span className="field-error">{errors.githubLink}</span>
           )}
         </div>
-<button type="submit" className="submit-button">
-          Submit Registration
+        {submitError && (
+          <p className="submit-error" role="alert">
+            {submitError}
+          </p>
+        )}
+        <button type="submit" className="submit-button" disabled={submitting} aria-busy={submitting}>
+          {submitting ? "Registering your team…" : "Submit Registration"}
         </button>
       </form>
 
       {/* WhatsApp popup */}
-      {showWhatsAppPopup && (
+      {/* Portalled to <body>: the form card's backdrop-filter would otherwise trap position:fixed. */}
+      {showWhatsAppPopup && createPortal(
         <div
           role="presentation"
           onClick={() => setShowWhatsAppPopup(false)}
@@ -515,7 +596,7 @@ export default function TeamRegistrationForm() {
                 marginBottom: "10px",
               }}
             >
-              Receipts uploaded!
+              You&apos;re registered!
             </h2>
 
             <p
@@ -526,8 +607,10 @@ export default function TeamRegistrationForm() {
                 marginBottom: "22px",
               }}
             >
-              All {members.length} team members have provided their payment
-              receipts. Join the official WhatsApp group for event updates.
+              <strong>{registered?.teamName}</strong> is registered. All{" "}
+              {registered?.count} members will get an email with your team&apos;s
+              login details. Every member should join the WhatsApp group for
+              event updates.
             </p>
 
             {hasWhatsAppLink ? (
@@ -596,7 +679,8 @@ export default function TeamRegistrationForm() {
             )}
 
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

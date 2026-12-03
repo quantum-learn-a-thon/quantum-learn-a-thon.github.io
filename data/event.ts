@@ -133,3 +133,14 @@ export const POINT_OF_CONTACT: ContactPerson[] = [
     phone: "8608928695",
   },
 ];
+
+export interface FacultyCoordinator {
+  name: string;
+  school: string;
+}
+
+export const FACULTY_COORDINATORS: FacultyCoordinator[] = [
+  { name: "Dr. D Jeya Mala", school: "SCOPE" },
+  { name: "Dr. Christopher Columbus C", school: "SCOPE" },
+  { name: "Dr. Palani Thanaraj K", school: "SCOPE" },
+];
