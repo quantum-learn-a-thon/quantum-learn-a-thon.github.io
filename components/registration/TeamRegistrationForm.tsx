@@ -107,9 +107,13 @@ export default function TeamRegistrationForm() {
   const handleTeamSizeChange = (size: 3 | 4) => {
     setTeamSize(size);
 
-    setMembers((previous) =>
-      size === 3 ? previous.slice(0, 3) : [...previous, createMember()]
-    );
+    // Always end with exactly `size` members: keep what's already filled in,
+    // add blank members only if needed (clicking "4" again must not add more).
+    setMembers((previous) => {
+      const kept = previous.slice(0, size);
+      while (kept.length < size) kept.push(createMember());
+      return kept;
+    });
 
     setErrors({});
    
