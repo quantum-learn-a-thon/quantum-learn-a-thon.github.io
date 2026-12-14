@@ -23,7 +23,7 @@ const STAGES = [
   {
     tag: "Round 2 · 15th",
     title: "Offline finals at VIT Chennai",
-    body: "The top 10 teams come on campus to refine, demo and defend their build in front of the judges. Winners are announced the same afternoon.",
+    body: "The 12 shortlisted teams come on campus to refine, demo and defend their build in front of the judges. Winners are announced the same afternoon.",
   },
 ];
 

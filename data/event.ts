@@ -16,7 +16,7 @@ export interface PrizeTier {
 
 export interface ShortlistedTeam {
   teamName: string;
-  collegeName: string;
+  members: string[];
 }
 
 export interface ContactPerson {
@@ -80,7 +80,7 @@ export const EVENT_MILESTONES: Milestone[] = [
     dateTime: "14 Dec · Midnight",
     title: "Shortlisted Teams Announced",
     phase: "Online Preliminaries",
-    description: "The top 10 teams shortlisted for the offline finals are announced.",
+    description: "The 12 teams shortlisted for the offline finals are announced.",
     at: "2026-12-15T00:00:00+05:30",
   },
   {
@@ -119,7 +119,21 @@ export const PRIZE_TIERS: PrizeTier[] = [
   },
 ];
 
-export const SHORTLISTED_TEAMS: ShortlistedTeam[] = [];
+/** Teams shortlisted from the online preliminaries (14 Dec 2026) for the offline finals. */
+export const SHORTLISTED_TEAMS: ShortlistedTeam[] = [
+  { teamName: "Q-Day", members: ["Pranav Vijay Sarode", "Priyanka Jain", "Abothula Abhi Gnana Prakash"] },
+  { teamName: "QuantaQrious", members: ["Nissanth G", "Jisha Shah", "Anbolir Aadhavan Kaarvendhan", "Farriz J"] },
+  { teamName: "Entangled Minds", members: ["Kailash Balakannan", "Sam Thomas R T", "Yashraj Zakkam", "Jesinthan S"] },
+  { teamName: "Quantamaniacs", members: ["Alwin Thomas", "Jananee Karthikeyan", "Prajin P", "Diya Sijo"] },
+  { teamName: "Quantum Learners", members: ["Durga Prasad Anantha", "Abhinav Krish", "Antan Shlijen", "Kiruthiek Raj"] },
+  { teamName: "NotAWifiPassword", members: ["Pubali Dutta", "Khyati", "Shreyashree Tiwari"] },
+  { teamName: "KGV", members: ["Kandarp Bhardwaj", "Vishalkrishnan A V", "Gautam Venkateswaran"] },
+  { teamName: "VIP Broskiesss", members: ["Hanshikaa S", "Prasannaa Jagan Chokkalingam", "Rithulan V"] },
+  { teamName: "CUBE-ITS", members: ["Varsha Patel", "Vanya Arora", "Aanushka Pramanik", "Vasvi Singh"] },
+  { teamName: "NVP", members: ["Vishnu Gonuguntla", "V Nannan", "Pragadeesh R"] },
+  { teamName: "QubitsSlayers", members: ["Shubrat Sarat Chetty", "Divyam Purohit", "Harigovind B Kelambeth"] },
+  { teamName: "Gladiators", members: ["Theva dharshan", "Sujiit B L", "Jashwanth U"] },
+];
 
 export const POINT_OF_CONTACT: ContactPerson[] = [
   {

@@ -1,8 +1,9 @@
-import { Hourglass } from "lucide-react";
+import { Hourglass, Users } from "lucide-react";
 import { SHORTLISTED_TEAMS } from "@/data/event";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeading from "@/components/common/SectionHeading";
 
+/** Shortlisted teams for the offline finals. Not a ranking, so no numbers. */
 export default function Leaderboard() {
   return (
     <section id="leaderboard" className="relative scroll-mt-20 py-24 sm:py-32">
@@ -10,7 +11,7 @@ export default function Leaderboard() {
         <SectionHeading
           eyebrow="Leaderboard"
           title="Shortlisted for the finals"
-          description="Teams moving from the online preliminary round to the offline finals at VIT Chennai."
+          description="These 12 teams move from the online preliminaries to the offline finals on 15 Dec 2026 at VIT Chennai, AB3-401."
         />
 
         <Reveal delay={150} className="mt-10">
@@ -22,26 +23,20 @@ export default function Leaderboard() {
               <p className="mt-2 text-sm text-slate-400">Check back here once Round 1 closes.</p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-white/10">
-              <table className="w-full min-w-[420px] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-white/10 bg-white/[0.04] text-xs tracking-wider text-slate-400 uppercase">
-                    <th scope="col" className="w-16 px-5 py-4">#</th>
-                    <th scope="col" className="px-5 py-4">Team</th>
-                    <th scope="col" className="px-5 py-4">College</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {SHORTLISTED_TEAMS.map((t, i) => (
-                    <tr key={`${t.teamName}-${i}`} className="transition-colors hover:bg-white/[0.03]">
-                      <td className="px-5 py-4 font-mono text-slate-500">{String(i + 1).padStart(2, "0")}</td>
-                      <td className="px-5 py-4 font-medium text-white">{t.teamName}</td>
-                      <td className="px-5 py-4 text-slate-400">{t.collegeName}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ul className="flex flex-wrap gap-4">
+              {SHORTLISTED_TEAMS.map((t) => (
+                <li
+                  key={t.teamName}
+                  className="flex w-full min-w-0 flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-cyan-300/30 hover:bg-white/[0.05] sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-3rem)/4)]"
+                >
+                  <p className="font-display text-lg break-words text-white">{t.teamName}</p>
+                  <div className="flex items-start gap-2 text-sm text-slate-400">
+                    <Users aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/70" />
+                    <span className="min-w-0 break-words">{t.members.join(", ")}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
         </Reveal>
       </div>
