@@ -330,7 +330,7 @@ export default function EventSchedule() {
                 From sign-up to finals. <span className="text-gradient">Six milestones.</span>
               </>
             }
-            description="Registration closes on 11 December. Round 1 runs online on 14 December, and the top 10 teams meet at VIT Chennai on 15 December."
+            description="Registration closes on 11 December. Round 1 runs online on 14 December, and the 12 shortlisted teams meet at VIT Chennai on 15 December."
           />
           <Reveal delay={200} className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <LiveStatus now={now} />

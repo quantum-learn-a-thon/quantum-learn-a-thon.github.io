@@ -183,7 +183,7 @@ export const FAQ: FaqEntry[] = [
     category: "rounds",
     question: "How many teams will make it to the finals?",
     answer:
-      "The top 10 teams from Round 1 go to the offline finals.",
+      "The 12 shortlisted teams from Round 1 go to the offline finals.",
   },
 
   /* ── Finals day ───────────────────────────────────────── */
