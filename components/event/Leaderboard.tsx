@@ -11,10 +11,6 @@ function monogram(name: string) {
   return parts.slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 }
 
-function initials(name: string) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-}
-
 const ACCENTS = [
   { tile: "from-violet-500 to-fuchsia-500", glow: "#a78bfa" },
   { tile: "from-cyan-400 to-blue-500", glow: "#67e8f9" },
@@ -70,56 +66,60 @@ export default function Leaderboard() {
             </div>
           </Reveal>
         ) : (
-          <ul className="mt-12 flex flex-wrap gap-5">
-            {teams.map((t, i) => {
-              const accent = ACCENTS[i % ACCENTS.length];
-              return (
-                <li
-                  key={t.teamName}
-                  className="w-full min-w-0 sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]"
-                >
-                  <Reveal delay={Math.min(i, 8) * 60} variant="scale" className="h-full">
-                    <article
-                      style={{ ["--accent" as string]: accent.glow }}
-                      className="spotlight group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
-                    >
-                      <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accent.tile} opacity-60`} />
-                      <div className="flex items-start justify-between gap-3">
+          <div className="mt-12 flex flex-col gap-3">
+            {/* Column labels (desktop) */}
+            <div aria-hidden="true" className="hidden gap-3 px-1 font-mono text-[11px] tracking-[0.2em] text-slate-500 uppercase md:flex">
+              <span className="w-14 shrink-0" />
+              <span className="w-[26%] shrink-0 px-5">Team</span>
+              <span className="min-w-0 flex-1 px-5">Members</span>
+              <span className="w-36 shrink-0 px-5 text-center">Status</span>
+            </div>
+
+            <ul className="flex flex-col gap-3">
+              {teams.map((t, i) => {
+                const accent = ACCENTS[i % ACCENTS.length];
+                return (
+                  <li key={t.teamName}>
+                    <Reveal delay={Math.min(i, 8) * 50}>
+                      <div
+                        style={{ ["--accent" as string]: accent.glow }}
+                        className="group flex flex-wrap items-stretch gap-3 transition-transform duration-300 md:flex-nowrap md:hover:translate-x-1"
+                      >
+                        {/* Badge */}
                         <span
                           aria-hidden="true"
-                          className={`font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accent.tile} text-base font-bold text-white shadow-lg shadow-black/30`}
+                          className={`font-display flex w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accent.tile} py-4 text-base font-bold text-white shadow-lg shadow-black/30`}
                         >
                           {monogram(t.teamName)}
                         </span>
-                        <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-2.5 py-1 font-mono text-[10px] tracking-widest text-emerald-200 uppercase">
-                          Finalist
-                        </span>
+
+                        {/* Team name */}
+                        <div className="spotlight flex min-w-0 flex-1 items-center rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition-colors group-hover:border-white/20 md:w-[26%] md:flex-none">
+                          <h3 className="font-display text-lg font-semibold break-words text-white">{t.teamName}</h3>
+                        </div>
+
+                        {/* Members */}
+                        <div className="flex w-full min-w-0 items-center rounded-xl border border-white/10 bg-white/[0.025] px-5 py-4 transition-colors group-hover:border-white/20 md:w-auto md:flex-1">
+                          <ul className="flex flex-wrap gap-x-2 gap-y-2" aria-label={`${t.teamName} members`}>
+                            {t.members.map((m) => (
+                              <li key={m} className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-sm break-words text-slate-200">
+                                {m}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Status */}
+                        <div className="hidden w-36 shrink-0 items-center justify-center rounded-xl border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-4 md:flex">
+                          <span className="font-mono text-xs tracking-[0.2em] text-emerald-200 uppercase">Finalist</span>
+                        </div>
                       </div>
-
-                      <h3 className="font-display mt-5 text-xl font-semibold break-words text-white">{t.teamName}</h3>
-                      <p className="mt-1 font-mono text-xs tracking-wider text-slate-500 uppercase">
-                        {t.members.length} members
-                      </p>
-
-                      <ul className="mt-5 flex flex-col gap-2.5 border-t border-white/10 pt-5">
-                        {t.members.map((m) => (
-                          <li key={m} className="flex min-w-0 items-center gap-3 text-sm text-slate-300">
-                            <span
-                              aria-hidden="true"
-                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-[10px] font-semibold text-slate-200"
-                            >
-                              {initials(m)}
-                            </span>
-                            <span className="min-w-0 break-words">{m}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         )}
       </div>
     </section>
