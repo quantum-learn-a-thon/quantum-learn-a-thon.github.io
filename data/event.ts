@@ -119,6 +119,9 @@ export const PRIZE_TIERS: PrizeTier[] = [
   },
 ];
 
+/** Where the offline finals happen (shown on the leaderboard). */
+export const FINALS_INFO = { date: "15 Dec 2026", venue: "VIT Chennai", room: "AB3-401" };
+
 /** Teams shortlisted from the online preliminaries (14 Dec 2026) for the offline finals. */
 export const SHORTLISTED_TEAMS: ShortlistedTeam[] = [
   { teamName: "Q-Day", members: ["Pranav Vijay Sarode", "Priyanka Jain", "Abothula Abhi Gnana Prakash"] },
